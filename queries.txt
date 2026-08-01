@@ -1,0 +1,276 @@
+--data expoloration
+use e_commerce;
+select avg(total_price) as average_order from orders
+limit 2;
+use e_commerce;
+select max(total_price) from orders ;
+SELECT *
+FROM orders
+ORDER BY total_price 
+LIMIT 1;
+use e_commerce;
+SELECT *
+FROM orders
+ORDER BY total_price 
+LIMIT 1;
+// top prices 
+SELECT *
+FROM orders
+ORDER BY total_price desc 
+LIMIT 10 ;
+SELECT *
+FROM orders
+ORDER BY total_price 
+LIMIT 10;
+-- filtering operators 
+SELECT *
+FROM orders
+where total_price > 500
+and order_date > '2024-01-01';
+SELECT *
+FROM payments
+where transaction_status = 'Pending'
+or transaction_status = 'Failed';
+use e_commerce;
+-- total payment done from different modes 
+SELECT payment_method,
+       SUM(amount)
+FROM payments
+GROUP BY payment_method;
+ select * from payments 
+ where payment_method in('UPI', 'Net Banking');
+ -- Failed and completed transactions 
+ SELECT payment_id,payment_method from payments
+where transaction_status='Failed';
+  SELECT payment_id,payment_method from payments
+where transaction_status='Completed';
+-- average payment from different payment method
+SELECT payment_method,
+       AVG(amount) AS Average_Payment
+FROM payments
+GROUP BY payment_method
+ORDER BY Average_Payment DESC;
+-- Transaction status sum to understand how many to collect and how many in total completed 
+select transaction_status, 
+sum(amount) as total_transactions_completed
+from payments
+group by transaction_status;
+ use e_commerce; 
+ SELECT transaction_status,
+       COUNT(*) AS Total
+FROM payments
+GROUP BY transaction_status;
+SELECT *
+FROM payments
+WHERE amount BETWEEN 200 AND 500;
+-- in operator 
+SELECT payment_id,
+       amount,
+       payment_method,
+       transaction_status
+FROM payments
+WHERE transaction_status IN ('Pending', 'Failed')
+ORDER BY amount DESC;
+use e_commerce;
+-- customer name with order id 
+SELECT c.customer_id,
+c.first_name,
+c.last_name,
+o.order_id,
+o.order_date
+FROM customers c 
+INNER JOIN orders o
+ON c.customer_id = o.customer_id;
+SELECT *
+FROM customers c
+INNER JOIN orders o
+ON c.customer_id = o.order_id;
+-- customer name along with order date 
+select c.first_name, c.last_name, o.order_date 
+from customers c 
+inner join orders o 
+on c.customer_id = o.customer_id;
+select o.order_id, c.first_name, c.last_name, o.total_price
+from customers c 
+inner join orders o 
+on c.customer_id = o.customer_id;
+-- order id with customer email
+select o.order_id, c.email
+from customers c
+inner join orders o 
+on c.customer_id = o.customer_id;
+-- order id payment method and transactions status 
+select o.order_id, p.payment_method, p.transaction_status
+from orders o 
+inner join payments p 
+on o.order_id = p.order_id;
+select o.order_id, p.payment_method, p.transaction_status
+from orders o 
+inner join payments p 
+on o.order_id = p.order_id;
+select o.order_id, p.payment_method, p.transaction_status
+from orders o 
+inner join payments p 
+on o.order_id = p.order_id;
+select o.order_id, p.payment_method, p.transaction_status
+from orders o 
+inner join payments p 
+on o.order_id = p.order_id;
+select o.order_id, p.payment_method, p.transaction_status
+from orders o 
+inner join payments p 
+on o.order_id = p.order_id;
+select o.order_id, p.payment_method, p.transaction_status
+from orders o 
+inner join payments p 
+on o.order_id = p.order_id;
+select o.order_id, p.payment_method, p.transaction_status
+from orders o 
+inner join payments p 
+on o.order_id = p.order_id;
+select o.order_id, p.payment_method, p.transaction_status
+from orders o 
+inner join payments p 
+on o.order_id = p.order_id;
+select o.order_id, p.payment_method, p.transaction_status
+from orders o 
+inner join payments p 
+on o.order_id = p.order_id;
+select o.order_id, p.payment_method, p.transaction_status
+from orders o 
+inner join payments p 
+on o.order_id = p.order_id;
+select o.order_id, p.payment_method, p.transaction_status
+from orders o 
+inner join payments p 
+on o.order_id = p.order_id;
+select o.order_id, p.payment_method, p.transaction_status
+from orders o 
+inner join payments p 
+on o.order_id = p.order_id;
+select o.order_id, p.payment_method, p.transaction_status
+from orders o 
+inner join payments p 
+on o.order_id = p.order_id;
+-- shipment xcarrier delivery status according to order id 
+select o.order_id, s.carrier,s.shipment_status
+from orders o 
+inner join shipments s
+on o.order_id = s.order_id;
+-- two inner joins for joining 3 tables 
+SELECT
+    o.order_id,
+    p.order_id
+FROM orders o
+INNER JOIN payments p
+ON o.order_id = p.order_id;
+SELECT
+    c.first_name,
+    c.last_name,
+    o.order_date,
+    s.shipment_status
+FROM customers c
+INNER JOIN orders o
+ON c.customer_id = o.customer_id
+INNER JOIN shipments s
+ON o.order_id = s.order_id;
+ SELECT *
+FROM customers c
+LEFT JOIN orders o
+ON c.customer_id = o.customer_id;
+SELECT
+c.first_name,
+c.last_name,
+o.order_id
+FROM customers c
+LEFT JOIN orders o
+ON c.customer_id = o.customer_id;
+SELECT *
+FROM customers c
+INNER JOIN orders o
+ON c.customer_id = o.order_id;
+-- order and thier payment method
+select o.order_id, p.payment_method 
+from orders o 
+left join payments p
+on o.order_id = p.order_id;
+select c.first_name, p.product_name 
+from customers c
+cross join products p
+order by c.first_name
+limit 30;
+SELECT *
+FROM customers
+CROSS JOIN products;
+SELECT COUNT(*) FROM products;
+SELECT COUNT(*)
+FROM customers
+CROSS JOIN products;
+use e_commerce;
+-- aggregate functions 
+select count(customer_id)
+from customers;
+select sum(total_price)
+from orders;
+select min(total_price)
+from orders;
+select count(*) as total_orders,
+sum(total_price) as revenue, 
+avg(total_price) as average_order,
+min(total_price) as lowest_order,
+max(total_price) as highest_order
+from orders;
+-- revenue for each customer 
+SELECT
+customer_id,
+SUM(total_price)
+FROM orders
+GROUP BY customer_id;
+-- having clause for more than one orders
+SELECT
+customer_id,
+COUNT(*) AS TotalOrders
+FROM orders
+GROUP BY customer_id
+having count(*) > 1;
+-- customer name and total spending 
+SELECT
+c.first_name,
+c.last_name,
+SUM(o.total_price) AS TotalSpent
+FROM customers c
+JOIN orders o
+ON c.customer_id = o.customer_id
+GROUP BY
+c.first_name,
+c.last_name;
+-- customers who spents the most
+select customer_id, sum(total_price) as total_spent
+from orders 
+group by customer_id 
+order by total_spent desc;
+-- highest revenue generated by each payment method 
+select payment_method, sum(amount) as revenue 
+from payments  
+group by payment_method 
+order by revenue desc;
+select payment_method, avg(amount) as revenue 
+from payments  
+group by payment_method 
+order by revenue;
+-- customer genreated highest revenue 
+select customer_id, sum(total_price) as revenue 
+from orders 
+group by customer_id 
+order by revenue desc;
+-- highest payment done by different methods
+select payment_method, count(*) as total_transactions 
+from payments 
+group by payment_method 
+order by total_transactions desc;
+-- product category generating highest revenue 
+select category, sum(price) as revenue 
+from products 
+group by category
+order by revenue desc;
+select * from products;
